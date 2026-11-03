@@ -93,10 +93,6 @@ aside {
   font-weight: 500;
 }
 
-/* .user-options a:hover {
-  text-decoration: underline;
-} */
-
 a.menu-item.active-tab {
   color: var(--app-activeColor) !important;
 }

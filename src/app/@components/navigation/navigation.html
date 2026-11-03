@@ -55,10 +55,9 @@
     <div class="user-options">
       @if (userData && userData.username) {
       <a
-        id="settings"
         [routerLink]="['/settings/', userData.username.trim()]"
         routerLinkActive="active-tab"
-        [routerLinkActiveOptions]="{ exact: true }"
+        class="menu-item"
         >Settings</a
       >
       }

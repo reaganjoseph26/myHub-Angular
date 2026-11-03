@@ -3,6 +3,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Indie Flower", cursive;
+  color: var(--app-color);
 }
 
 .fas,
@@ -46,7 +47,8 @@
 .menu-container aside .menu-item:hover {
   cursor: pointer;
   a,
-  i {
+  i,
+  p {
     color: var(--app-activeColor);
   }
 }
@@ -69,21 +71,15 @@
 }
 
 .menu-item a.active-tab,
-.menu-item a.active-tab i {
+.menu-item a.active-tab i,
+a.active-tab + p {
   color: var(--app-activeColor) !important;
 }
 
-.menu-item  > a > i {
+.menu-item > a > i {
   margin-right: 0 !important;
 }
-/* :host {
-  display: block;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  font-family: "Indie Flower", cursive;
-}
 
-h1 {
-  color: var(--app-color);
-} */
+.tab-description {
+  font-size: 12px;
+}
