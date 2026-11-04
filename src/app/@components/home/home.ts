@@ -42,7 +42,8 @@ export class Home implements OnInit {
         this.lessonsSlides.update((slides) =>
           data.lessons.map((slide: CarouselSlide) => ({
             ...slide,
-            url: this.extractVideoId(slide.url), // Replace property for all items
+            url: this.extractVideoId(slide.url),
+            // Replace property for all items
           })),
         );
         this.topDevsSlides.set(data.topDevs);

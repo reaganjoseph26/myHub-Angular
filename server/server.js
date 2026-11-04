@@ -23,6 +23,7 @@ const Posts = require("./models/posts.js");
 const userRoutes = require("./routes/userRoutes.js");
 const cors = require("cors");
 const follows = require("./models/follows.js");
+const Projects = require("./models/projects.js");
 // const menuItems = require("./public/models/menuItems.js");
 // const {
 //   attribute,
@@ -243,6 +244,7 @@ app.get("/api/getUserData", authenticateToken, (req, res) => {
     ],
     raw: true,
     nest: true,
+    trim: true,
   })
     .then(async (user) => {
       //user.followers = [];
@@ -285,16 +287,17 @@ app.get("/api/getUserData", authenticateToken, (req, res) => {
         },
       );
 
-      // const following = await follows.findAll({
-      //   attributes: ["following_id", "firstname", "lastname", "username"],
-      //   where: {
-      //     follower_id: user.id,
-      //   },
-      //   raw: true,
-      // });
+      const projects = await Projects.findAll({
+        attributes: ["sys_id", "title", "description", "link", "projectImage", "votes"],
+        where: {
+          user: user.id,
+        },
+        raw: true,
+      });
 
       user.followers = followers;
       user.following = following;
+      user.projects = projects;
 
       //console.log(followers, " followers");
       //console.log(following, " following");
@@ -307,12 +310,41 @@ app.get("/api/getUserData", authenticateToken, (req, res) => {
     });
 });
 
-app.post("/api/updateUserData", authenticateToken, (req, res) => {
+app.post("/api/updateUserData", authenticateToken, async (req, res) => {
   try {
     console.log(req.body, "## BODY");
     //send back updated user data
+
+    return;
+    // 1. Start a managed transaction
+    const result = await sequelize.transaction(async (t) => {
+      // 2. Update the main User table
+      const [affectedRows] = await User.update(updatedUserData, {
+        where: { id: userId },
+        transaction: t,
+      });
+
+      // 3. Update the associated UserProfile table
+      // (Assumes a foreign key relationship like user_id or userProfile primary key matching userId)
+      await UserProfile.update(updatedProfileData, {
+        where: { user_id: userId },
+        transaction: t,
+      });
+
+      await userSettings.update(updatedSettingsData, {
+        where: { user_id: userId },
+        transaction: t,
+      });
+
+      return {
+        success: true,
+        message: "User and relationship table updated successfully.",
+      };
+    });
+
+    return result;
   } catch (error) {
-    console.log("Error updating user data. Error: ", err);
+    console.log("Error updating user data. Error: ", error);
     res.status(400).json({ error: "Error updating user data." });
   }
 });

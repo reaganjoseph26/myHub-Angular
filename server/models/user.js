@@ -6,6 +6,7 @@ const userSettings = require("./userSettings.js");
 const userProfile = require("./userProfile.js");
 //const Roles = require("./roles.js");
 const Follows = require("./follows.js");
+const projects = require("./projects.js");
 
 // 2. Define User model
 const User = sequelize.define(
@@ -48,12 +49,12 @@ const User = sequelize.define(
       allowNull: false,
       defaultValue: true,
     },
-    gender: { type: DataTypes.CHAR(60), allowNull: false },
-    race_ethnicity: { type: DataTypes.CHAR(60), allowNull: false },
-    country: { type: DataTypes.CHAR(140), allowNull: true },
-    city: { type: DataTypes.CHAR(60), allowNull: true },
-    state: { type: DataTypes.CHAR(10), allowNull: true },
-    zip_code: { type: DataTypes.CHAR(20), allowNull: true },
+    gender: { type: DataTypes.CHAR(60), allowNull: false, trim: true },
+    race_ethnicity: { type: DataTypes.CHAR(60), allowNull: false, trim: true },
+    country: { type: DataTypes.CHAR(140), allowNull: true, trim: true },
+    city: { type: DataTypes.CHAR(60), allowNull: true, trim: true },
+    state: { type: DataTypes.CHAR(10), allowNull: true, trim: true },
+    zip_code: { type: DataTypes.CHAR(20), allowNull: true, trim: true },
     top_developer_weeks: {
       type: DataTypes.INTEGER,
       allowNull: true,
@@ -117,6 +118,12 @@ User.belongsToMany(User, {
   otherKey: "following_id",
   onDelete: "CASCADE",
 });
+
+// User.hasMany(projects, {
+//   through: projects,
+//   foreignKey: "user", // References the 'id' of User in the junction table
+//   otherKey: "id", // References the 'id' of Project in the junction table
+// });
 
 userSettings.belongsTo(User);
 userProfile.belongsTo(User);

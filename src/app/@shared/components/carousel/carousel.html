@@ -8,8 +8,26 @@
 </div>
 <div #carouselWrapper class="carousel-wrapper">
   @for (slide of slides(); track slide.id || slide.sys_id;let idx = $index) {
-  @let hasVideo = slide.sys_id;
+  @let hasVideo = slide.sys_id && !slide.projectImage ? true : false;
+   @let isProject = !!(slide.sys_id && slide.projectImage); 
+   @if(isProject) {
 
+  <h3>{{ slide.title }}</h3>
+
+  <div class="topDev-card carousel-topDev-card">
+    <div id="slide.id" class="number-card">{{ idx + 1 }}</div>
+
+    <div class="thumbnail-wrapper">
+      <img
+        id="slide.id"
+        class="topDev-img"
+        [src]="slide.projectImage ? slide.projectImage : '/images/placeholder-user-img.png'"
+        [alt]="'Image of ' + slide.title.trim() "
+      />
+    </div>
+  </div>
+
+  } @else {
   <div class="carousel-item">
     @if (hasVideo) {
     <h3>{{ slide.title }}</h3>
@@ -37,7 +55,7 @@
 
     }
   </div>
-  } @empty {
+  } } @empty {
   <p>No slides available to display.</p>
   }
 </div>

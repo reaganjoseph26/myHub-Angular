@@ -17,6 +17,7 @@ export interface User {
   city?: string;
   state?: string;
   zip?: string;
+  projects?: Project[];
 }
 
 export interface LoggedInUser {
@@ -33,4 +34,11 @@ export interface UserProfile {
   portfolio_link: string;
   linkedin_link: string;
   role: Role;
+}
+export interface Project {
+  projectImage: string;
+  title: string;
+  link: string;
+  description: string;
+  votes: number;
 }

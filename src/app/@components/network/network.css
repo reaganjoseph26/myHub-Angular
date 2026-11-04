@@ -34,18 +34,11 @@ html, body {
   color: var(--app-color);
 }
 
-section {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  padding: 40px 8%;
-}
-
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding:24px;
+  padding: 24px;
 }
 
 .header-title {
@@ -186,10 +179,10 @@ input:focus {
   gap: 5px;
 }
 
-#trophyIcon{
-        align-self: center;
+#trophyIcon {
+  align-self: center;
 }
 
-.user-info{
-    display:flex;
+.user-info {
+  display: flex;
 }

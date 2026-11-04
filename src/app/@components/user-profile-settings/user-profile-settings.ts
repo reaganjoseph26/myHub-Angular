@@ -104,6 +104,7 @@ export class UserProfileSettings implements OnInit {
 
   ngOnInit() {
     if (this.profileData) {
+      console.log('this.profileData:', this.profileData);
       this.profileForm.patchValue(this.profileData);
     }
   }
@@ -122,7 +123,7 @@ export class UserProfileSettings implements OnInit {
         }
       } else if (currentControl.dirty) {
         // Capture value only if the control was modified
-        dirtyValues[key] = currentControl.value;
+        dirtyValues[key] = currentControl.value.trim();
       }
     });
 

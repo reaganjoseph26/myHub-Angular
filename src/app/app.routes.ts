@@ -51,7 +51,12 @@ export const routes: Routes = [
     resolve: { userData: homeDataResolver },
   },
   { path: 'network', component: Network, canActivate: [authGuard] },
-  { path: 'projects', component: Projects, canActivate: [authGuard] },
+  {
+    path: 'projects',
+    component: Projects,
+    canActivate: [authGuard],
+    resolve: { userData: homeDataResolver },
+  },
   { path: 'favorites/:username', component: UserFavorites },
   {
     path: 'settings/:username',
@@ -61,7 +66,7 @@ export const routes: Routes = [
       ),
     canActivate: [authGuard],
     canActivateChild: [authGuard],
-     resolve: { userData: homeDataResolver },
+    resolve: { userData: homeDataResolver },
     children: [
       {
         path: '',

@@ -80,6 +80,7 @@ export class UserSettings {
     }
 
     if (componentRef instanceof UserPreferencesSettings) {
+      console.log(this.data)
       componentRef.preferencesData = this.preferencesForm();
     }
 
