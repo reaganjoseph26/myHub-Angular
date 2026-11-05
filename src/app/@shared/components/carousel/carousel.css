@@ -112,7 +112,6 @@
 
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  background: pink;
 }
 
 .project-img {
@@ -129,7 +128,7 @@
   /* width: 220px; */
   height: 250px;
   flex-direction: column;
-  background: blue;
+  background-color: rgb(from var(--app-activeColor) r g b / 0.5);
   width: fit-content;
 }
 
@@ -148,7 +147,7 @@
   text-align: center;
 }
 
-.project-card > .thumbnail-wrapper:hover {
+.project-card > .project-thumbnail-wrapper:hover {
   opacity: 0.8;
 }
 .project-thumbnail-wrapper {
@@ -161,11 +160,11 @@
   z-index: 2;
 }
 
-.no-flex{
-    flex: 0 0 auto;
+.no-flex {
+  flex: 0 0 auto;
 }
 .center-title {
-    text-align: center;
+  text-align: center;
 }
 
 ::ng-deep youtube-player button {
