@@ -19,6 +19,8 @@ export interface CarouselSlide {
   title: string;
   url: string;
   projectImage?: string;
+  description?: string;
+  link?: string;
 }
 
 @Component({

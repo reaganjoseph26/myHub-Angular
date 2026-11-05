@@ -9,21 +9,20 @@
 <div #carouselWrapper class="carousel-wrapper">
   @for (slide of slides(); track slide.id || slide.sys_id;let idx = $index) {
   @let hasVideo = slide.sys_id && !slide.projectImage ? true : false;
-   @let isProject = !!(slide.sys_id && slide.projectImage); 
-   @if(isProject) {
+   @let isProject = !!(slide.sys_id && slide.projectImage); @if(isProject) {
+  <div class="carousel-item no-flex">
+    <h3 class="center-title">{{ slide.title }}</h3>
 
-  <h3>{{ slide.title }}</h3>
-
-  <div class="topDev-card carousel-topDev-card">
-    <div id="slide.id" class="number-card">{{ idx + 1 }}</div>
-
-    <div class="thumbnail-wrapper">
-      <img
-        id="slide.id"
-        class="topDev-img"
-        [src]="slide.projectImage ? slide.projectImage : '/images/placeholder-user-img.png'"
-        [alt]="'Image of ' + slide.title.trim() "
-      />
+    <div class="project-card carousel-project-card">
+      <div class="project-thumbnail-wrapper">
+        <a [href]="slide.link" target="_blank" rel="noopener noreferrer">
+        <img
+          class="project-img"
+          [src]="'/images/placeholder-user-img.png'"
+          [alt]="'Image of ' + slide.title.trim() "
+        />
+        <p class="project-description">{{ slide.description }}</p></a>
+      </div>
     </div>
   </div>
 

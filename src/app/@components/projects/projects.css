@@ -25,7 +25,7 @@ section {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding: 40px 8%;
+  padding: 10px 10px;
 }
 
 header {
