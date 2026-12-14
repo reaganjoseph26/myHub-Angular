@@ -5,15 +5,20 @@
   </div>
 
   <section class="form-section-container">
+    @if (errMsg) {
+    <span class="error-msg"> {{ errMsg }} </span>
+    } @if (successMsg) {
+    <span class="success-msg"> {{ successMsg }} </span>
+    }
     <div class="profile-section-wrapper">
       <form [formGroup]="profileForm" (submit)="submitProfileForm()">
-        <!-- @if (profileForm.invalid && profileForm.touched) {
+        @if (profileForm.invalid && profileForm.touched) {
         <div class="error-msg">
           <p>Form is invalid</p>
         </div>
-        } -->
+        }
         <div class="form-control-wrapper">
-          <div formGroupName="personalInfo">
+          <div formGroupName="userDataInfo">
             <!--FULL NAME-->
             <fieldset class="form-group row-group">
               <legend class="group-title">Full name</legend>
@@ -22,7 +27,7 @@
                 <input type="text" id="firstname" formControlName="firstname" />
 
                 @let firstNameControl =
-                profileForm.get('personalInfo.firstname'); @if
+                profileForm.get('userDataInfo.firstname'); @if
                 (firstNameControl?.invalid && firstNameControl?.touched) {
                 <div>
                   @if (firstNameControl?.hasError('required')) {
@@ -40,7 +45,7 @@
                 <label for="lastname">Last name</label>
                 <input type="text" id="lastname" formControlName="lastname" />
 
-                @let lastNameControl = profileForm.get('personalInfo.lastname');
+                @let lastNameControl = profileForm.get('userDataInfo.lastname');
                 @if (lastNameControl?.invalid && lastNameControl?.touched) {
                 <div>
                   @if (lastNameControl?.hasError('required')) {
@@ -67,7 +72,7 @@
                   formControlName="username"
                 />
 
-                @let usernameControl = profileForm.get('personalInfo.username');
+                @let usernameControl = profileForm.get('userDataInfo.username');
                 @if (usernameControl?.invalid && usernameControl?.touched) {
                 <div>
                   @if (usernameControl?.hasError('required')) {
@@ -90,7 +95,7 @@
                   formControlName="email"
                 />
 
-                @let emailControl = profileForm.get('personalInfo.email'); @if
+                @let emailControl = profileForm.get('userDataInfo.email'); @if
                 (emailControl?.invalid && emailControl?.touched) {
                 <div>
                   @if (emailControl?.hasError('required')) {
@@ -132,10 +137,7 @@
                 </select>
               </div>
             </fieldset>
-          </div>
 
-          <div formGroupName="locationInfo">
-            <!-- Location -->
             <fieldset class="form-group row-group">
               <legend class="group-title">Location</legend>
               <div class="input-field">
@@ -158,7 +160,7 @@
               <div class="input-field">
                 <label for="zip_code">Zip</label>
                 <input type="text" id="zip_code" formControlName="zip_code" />
-                @let zipCodeControl = profileForm.get('locationInfo.zip_code');
+                @let zipCodeControl = profileForm.get('userDataInfo.zip_code');
                 @if (zipCodeControl?.invalid && zipCodeControl?.touched) {
                 <div>
                   @if (zipCodeControl?.hasError('pattern')) {
@@ -171,6 +173,36 @@
                   }
                 </div>
                 }
+              </div>
+            </fieldset>
+          </div>
+
+          <div formGroupName="userProfileInfo">
+            <fieldset class="form-group row-group">
+              <legend class="group-title">About</legend>
+              <div class="input-field">
+                <label for="gender">Bio</label>
+                <textarea
+                  id="bio-input"
+                  formControlName="bio"
+                  placeholder=""
+                ></textarea>
+                @let bioControl = profileForm.get('userProfileInfo.bio'); @if
+                (bioControl?.hasError('minlength')) {
+                <span class="error-msg">Bio is too short.</span>
+
+                } @else if (bioControl?.hasError('maxlength')) {
+                <span class="error-msg">Bio is too long.</span>
+                }
+              </div>
+
+              <div class="input-field">
+                <label for="role">Role</label>
+                <select id="role" formControlName="role">
+                  <option *ngFor="let role of roles" [ngValue]="role.title">
+                    {{ role.title }}
+                  </option>
+                </select>
               </div>
             </fieldset>
           </div>

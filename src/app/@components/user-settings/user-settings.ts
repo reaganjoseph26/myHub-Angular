@@ -22,6 +22,9 @@ import {
 import { UserProfileSettings } from '../user-profile-settings/user-profile-settings';
 import { UserPreferencesSettings } from '../user-preferences-settings/user-preferences-settings';
 import { UserPrivacySettings } from '../user-privacy-settings/user-privacy-settings';
+import { DataService } from '../../services/DataService';
+import { Role } from '../../services/interfaces/role';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-user-settings',
@@ -32,19 +35,23 @@ import { UserPrivacySettings } from '../user-privacy-settings/user-privacy-setti
 export class UserSettings {
   data = inject(ActivatedRoute).snapshot.data;
   profileForm = signal({
-    personalInfo: {
+    userDataInfo: {
       firstname: this.data['userData'].firstname.trim() || '',
       lastname: this.data['userData'].lastname.trim() || '',
       username: this.data['userData'].username.trim() || '',
       email: this.data['userData'].email.trim() || '',
       gender: this.data['userData'].gender.trim() || '',
       race_ethnicity: this.data['userData'].race_ethnicity.trim() || '',
-    },
-    locationInfo: {
       country: this.data['userData'].country || '',
       city: this.data['userData'].city || '',
       state: this.data['userData'].state || '',
-      zip_code: this.data['userData'].zip_code || '',
+      zip_code: this.data['userData'].zip_code.trim() || '',
+    },
+    userProfileInfo: {
+      bio: this.data['userData'].user_profile.bio.trim() || '',
+      role: this.data['userData'].user_profile.role.trim() || '',
+      portfolio_link: this.data['userData'].user_profile.portfolio_link.trim() || '',
+      linkedin_link: this.data['userData'].user_profile.linkedin_link.trim() || '',
     },
   });
 
@@ -77,10 +84,11 @@ export class UserSettings {
     if (componentRef instanceof UserProfileSettings) {
       // Direct assignment or passing a signal reference
       componentRef.profileData = this.profileForm();
+      componentRef.roles = this.data['roles'][0] || [];
     }
 
     if (componentRef instanceof UserPreferencesSettings) {
-      console.log(this.data)
+      console.log(this.data);
       componentRef.preferencesData = this.preferencesForm();
     }
 

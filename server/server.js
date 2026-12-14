@@ -288,7 +288,14 @@ app.get("/api/getUserData", authenticateToken, (req, res) => {
       );
 
       const projects = await Projects.findAll({
-        attributes: ["sys_id", "title", "description", "link", "projectImage", "votes"],
+        attributes: [
+          "sys_id",
+          "title",
+          "description",
+          "link",
+          "projectImage",
+          "votes",
+        ],
         where: {
           user: user.id,
         },
@@ -310,39 +317,68 @@ app.get("/api/getUserData", authenticateToken, (req, res) => {
     });
 });
 
+app.get("/api/getRoles", authenticateToken, async (req, res) => {
+  try {
+    const roles = await Promise.all([
+      Roles.findAll({
+        where: { isActive: true },
+        attributes: { exclude: ["sys_id"] },
+        raw: true,
+      }),
+    ]);
+
+    res.json(roles);
+  } catch (error) {
+    console.log("Error fetching application roles. Error: ", error);
+    res.status(500).json({ error: "Failed to fetch roles" });
+  }
+});
+
 app.post("/api/updateUserData", authenticateToken, async (req, res) => {
   try {
     console.log(req.body, "## BODY");
-    //send back updated user data
+    //console.log(req.user, "## USER");
 
-    return;
+    userTableData = req.body.userDataInfo ?? [];
+    userProfileTableData = req.body.userProfileInfo ?? [];
+    userSettingsTableData = req.body.userSettingInfo ?? [];
+
+    console.log(userTableData, " userTableData");
+    console.log(userProfileTableData, " userProfileTableData");
+    console.log(userSettingsTableData, " userSettingsTableData");
+
+    //return;
+
     // 1. Start a managed transaction
     const result = await sequelize.transaction(async (t) => {
       // 2. Update the main User table
-      const [affectedRows] = await User.update(updatedUserData, {
-        where: { id: userId },
+      await User.update(userTableData, {
+        where: { id: req.user.id },
         transaction: t,
       });
 
       // 3. Update the associated UserProfile table
       // (Assumes a foreign key relationship like user_id or userProfile primary key matching userId)
-      await UserProfile.update(updatedProfileData, {
-        where: { user_id: userId },
+      await userProfile.update(userProfileTableData, {
+        where: { userId: req.user.id },
         transaction: t,
       });
 
-      await userSettings.update(updatedSettingsData, {
-        where: { user_id: userId },
+      await userSettings.update(userSettingsTableData, {
+        where: { userId: req.user.id },
         transaction: t,
       });
 
       return {
         success: true,
-        message: "User and relationship table updated successfully.",
+        message: "User and associated tables were updated successfully.",
+        //data: { user, profile },
       };
     });
 
-    return result;
+    //return result;
+
+    return res.status(201).json(result);
   } catch (error) {
     console.log("Error updating user data. Error: ", error);
     res.status(400).json({ error: "Error updating user data." });

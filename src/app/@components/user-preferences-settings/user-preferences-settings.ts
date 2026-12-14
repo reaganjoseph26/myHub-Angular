@@ -7,6 +7,7 @@ import {
   NonNullableFormBuilder,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { UserService } from '../../services/UsersService';
 
 @Component({
   selector: 'app-user-preferences-settings',
@@ -18,7 +19,8 @@ export class UserPreferencesSettings implements OnInit {
   preferencesData: any;
   isSubmitting: Boolean = false;
   errMsg: string = '';
-
+  successMsg: string = '';
+  userservice = inject(UserService);
   private fb = inject(NonNullableFormBuilder);
   preferencesForm = this.fb.group({
     show_location: [true],
@@ -62,10 +64,29 @@ export class UserPreferencesSettings implements OnInit {
   }
 
   submitPreferencesForm() {
-    const changedData = this.getDirtyValues(this.preferencesForm);
+    //const changedData = this.getDirtyValues(this.preferencesForm);
+    const userSettingInfo: any = {
+      userSettingInfo: this.getDirtyValues(this.preferencesForm),
+    };
+    console.log('Payload:', userSettingInfo);
 
-    console.log('Payload:', changedData);
+    this.userservice.updateUserData(userSettingInfo).subscribe({
+      next: (res) => {
+        (console.log(res, ' res'), (this.successMsg = 'User profile updated successfully.'), (this.errMsg = ''));
+      },
+      error: (err) => {
+        console.log(
+          'An error has occurred attempting to update user data. Error: ',
+          err,
+        );
+        this.successMsg = '';
+        this.errMsg = 'Error updating user preferences.';
+      },
+    });
 
-    console.log(this.preferencesForm.value);
+    // console.log(
+    //   this.profileForm.value,
+    //   'this.profileForm.value in submitProfileForm',
+    // );
   }
 }

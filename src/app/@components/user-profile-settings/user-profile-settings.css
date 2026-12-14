@@ -78,6 +78,7 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="password"],
+textarea,
 select {
   width: 100%;
   font-family: inherit;
@@ -89,6 +90,10 @@ select {
   color: var(--app-color);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) inset;
   background-color: rgba(22, 27, 34, 0.5);
+}
+textarea {
+   max-height: 10lh;
+   resize: vertical;
 }
 
 select option {
@@ -147,4 +152,7 @@ input:focus {
 
 .error-msg {
   color: var(--app-errorMsg);
+}
+.success-msg {
+  color: green;
 }

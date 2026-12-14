@@ -12,4 +12,8 @@ export class DataService {
   getHomeData(): Observable<any> {
     return this.http.get<any>(this.apiUrl + 'getHomeData');
   }
+
+  getRoles(): Observable<any> {
+    return this.http.get<any>(this.apiUrl + 'getRoles');
+  }
 }

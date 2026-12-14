@@ -13,6 +13,7 @@ import { UserFavorites } from './@components/user-favorites/user-favorites';
 import { Hub } from './@components/hub/hub';
 import { Network } from './@components/network/network';
 import { Projects } from './@components/projects/projects';
+import { DataService } from './services/DataService';
 
 export const themeResolver: ResolveFn<Observable<any>> = (route) => {
   const themeService = inject(ThemeService);
@@ -26,6 +27,11 @@ export const themeResolver: ResolveFn<Observable<any>> = (route) => {
 export const homeDataResolver: ResolveFn<Observable<any>> = (route) => {
   const userService = inject(UserService);
   return userService.getUserData();
+};
+
+export const settingsDataResolver: ResolveFn<Observable<any>> = (route) => {
+  const dataService = inject(DataService);
+  return dataService.getRoles();
 };
 
 export const routes: Routes = [
@@ -66,7 +72,7 @@ export const routes: Routes = [
       ),
     canActivate: [authGuard],
     canActivateChild: [authGuard],
-    resolve: { userData: homeDataResolver },
+    resolve: { userData: homeDataResolver, roles: settingsDataResolver },
     children: [
       {
         path: '',

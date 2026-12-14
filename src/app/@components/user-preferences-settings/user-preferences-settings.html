@@ -5,6 +5,11 @@
   </div>
 
   <section class="form-section-container">
+    @if (errMsg) {
+    <span class="error-msg"> {{ errMsg }} </span>
+    } @if (successMsg) {
+    <span class="success-msg"> {{ successMsg }} </span>
+    }
     <div class="preferences-section-wrapper">
       <form [formGroup]="preferencesForm" (submit)="submitPreferencesForm()">
         <div class="form-control-wrapper">

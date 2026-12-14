@@ -19,13 +19,13 @@ export class UserService {
   readonly userFollowerCount = signal(0);
   readonly userFollowingCount = signal(0);
 
-  getProfileData(endpoint: string): Observable<any> {
-    return this.http.get<User>(this.apiUrl + endpoint).pipe(
-      tap((data) => {
-        this.setUserData(data);
-      }),
-    );
-  }
+  // getProfileData(endpoint: string): Observable<any> {
+  //   return this.http.get<User>(this.apiUrl + endpoint).pipe(
+  //     tap((data) => {
+  //       this.setUserData(data);
+  //     }),
+  //   );
+  // }
 
   getUserData(): Observable<any> {
     return this.http
@@ -122,13 +122,25 @@ export class UserService {
 
   updateUserData(body: User): Observable<User> {
     return this.http
-      .post<User>(this.apiUrl + `post`, body, {
+      .post<User>(this.apiUrl + `updateUserData`, body, {
         withCredentials: true,
       })
       .pipe(
         tap((data) => {
-          this.setUserData(data);
+          this.getUserData();
         }),
       );
   }
+
+  // updateUserData(body: User): Observable<User> {
+  //   return this.http
+  //     .post<User>(this.apiUrl + `post`, body, {
+  //       withCredentials: true,
+  //     })
+  //     .pipe(
+  //       tap((data) => {
+  //         this.setUserData(data);
+  //       }),
+  //     );
+  // }
 }

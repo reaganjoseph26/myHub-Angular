@@ -63,9 +63,15 @@
   border-radius: 10px;
   overflow-y: auto;
   scrollbar-width: thin;
+  height: 100%;
 }
 
 .active-view-container {
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-activeColor) var(--app-background-color);
+  overflow-x: hidden;
   width: 100%;
   height: 100%;
 }

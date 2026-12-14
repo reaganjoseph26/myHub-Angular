@@ -8,6 +8,7 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { UserService } from '../../services/UsersService';
+import { Role } from '../../services/interfaces/role';
 
 @Component({
   selector: 'app-user-profile-settings',
@@ -20,6 +21,7 @@ export class UserProfileSettings implements OnInit {
   profileData: any;
   isSubmitting: Boolean = false;
   errMsg: string = '';
+  successMsg: string = '';
   raceEthnicityOptions: string[] = [
     'Prefer not to say',
     'White',
@@ -29,9 +31,11 @@ export class UserProfileSettings implements OnInit {
     'Asian',
   ];
   genderOptions: string[] = ['Prefer not to say', 'Non-binary', 'Man', 'Woman'];
+  // roleOptions: string[] = ['Prefer not to say', 'Non-binary', 'Man', 'Woman'];
   private fb = inject(FormBuilder);
+  roles: Role[] = [];
   profileForm = this.fb.group({
-    personalInfo: new FormGroup({
+    userDataInfo: new FormGroup({
       firstname: new FormControl('', {
         nonNullable: true,
         validators: [
@@ -81,23 +85,44 @@ export class UserProfileSettings implements OnInit {
           Validators.minLength(1),
         ],
       }),
-    }),
-    locationInfo: new FormGroup({
+
       country: new FormControl('Prefer not to say', {
+        nonNullable: false,
         validators: [Validators.maxLength(140), Validators.minLength(1)],
       }),
       city: new FormControl('', {
+        nonNullable: false,
         validators: [Validators.maxLength(60), Validators.minLength(1)],
       }),
       state: new FormControl('', {
+        nonNullable: false,
         validators: [Validators.maxLength(10), Validators.minLength(1)],
       }),
       zip_code: new FormControl('', {
+        nonNullable: false,
         validators: [
           Validators.maxLength(20),
           Validators.minLength(5),
           Validators.pattern('^[0-9]+$'),
         ],
+      }),
+    }),
+    userProfileInfo: new FormGroup({
+      bio: new FormControl('', {
+        nonNullable: false,
+        validators: [Validators.maxLength(110), Validators.minLength(1)],
+      }),
+      role: new FormControl('', {
+        nonNullable: false,
+        validators: [Validators.maxLength(50), Validators.minLength(1)],
+      }),
+      portfolio_link: new FormControl('', {
+        nonNullable: false,
+        validators: [Validators.maxLength(300), Validators.minLength(1)],
+      }),
+      linkedin_link: new FormControl('', {
+        nonNullable: false,
+        validators: [Validators.maxLength(300), Validators.minLength(1)],
       }),
     }),
   });
@@ -134,18 +159,19 @@ export class UserProfileSettings implements OnInit {
     const changedData = this.getDirtyValues(this.profileForm);
 
     console.log('changedData:', changedData);
-    return;
+
     this.userservice.updateUserData(changedData).subscribe({
       next: (res) => {
-        //console.log(res, ' res'),
-
-        this.errMsg = '';
+        (console.log(res, ' res'),
+          (this.successMsg = 'User profile updated successfully.'),
+          (this.errMsg = ''));
       },
       error: (err) => {
         console.log(
           'An error has occurred attempting to update user data. Error: ',
           err,
         );
+        this.successMsg = '';
         this.errMsg = 'Error updating user profile data.';
       },
     });
