@@ -50,8 +50,10 @@ export class UserSettings {
     userProfileInfo: {
       bio: this.data['userData'].user_profile.bio.trim() || '',
       role: this.data['userData'].user_profile.role.trim() || '',
-      portfolio_link: this.data['userData'].user_profile.portfolio_link.trim() || '',
-      linkedin_link: this.data['userData'].user_profile.linkedin_link.trim() || '',
+      portfolio_link:
+        this.data['userData'].user_profile.portfolio_link.trim() || '',
+      linkedin_link:
+        this.data['userData'].user_profile.linkedin_link.trim() || '',
     },
   });
 
@@ -74,7 +76,7 @@ export class UserSettings {
   });
 
   privacyForm = signal({
-    oldPwd: '',
+    oldPwd: this.data['userData'].password.trim() || '',
     newPwd: '',
     verifyPwd: '',
   });

@@ -18,6 +18,7 @@ export interface User {
   state?: string;
   zip?: string;
   projects?: Project[];
+  password?: string;
 }
 
 export interface LoggedInUser {

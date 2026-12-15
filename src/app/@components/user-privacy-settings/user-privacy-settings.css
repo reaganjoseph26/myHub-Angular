@@ -4,6 +4,10 @@
   box-sizing: border-box;
   font-family: "Indie Flower", cursive;
 }
+mat-icon {
+  font-family: "Material Icons" !important;
+  font-feature-settings: "liga" !important;
+}
 
 .fas,
 .fab,
@@ -180,4 +184,13 @@ input:focus {
 #newPwdIcon,
 #verifyPwdIcon {
   cursor: pointer;
+}
+
+.pwdIcon {
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+  top: 40%;
+  transform: translateY(-50%);
+  color: var(--app-activeColor);
 }

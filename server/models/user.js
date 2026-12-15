@@ -69,7 +69,7 @@ const User = sequelize.define(
   {
     // 1. Automatically hide password when querying users
     defaultScope: {
-      attributes: { exclude: ["password", "createdAt", "updatedAt"] },
+      attributes: { exclude: ["createdAt", "updatedAt"] },
     },
     scopes: {
       withPassword: {

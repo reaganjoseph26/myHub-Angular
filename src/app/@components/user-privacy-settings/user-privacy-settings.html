@@ -30,16 +30,29 @@
               <div class="input-with-icon icon-left icon-right">
                 <input
                   id="newPwd"
-                  type="password"
+                  [type]="showNewPwd ? 'text':'password'"
                   formControlName="newPwd"
-                  autocomplete="newPwd"
+                  autocomplete="off"
                 />
-                <i
-                  id="newPwdIcon"
-                  class="fas fa-eye-slash"
-                  onclick="showPwd(this)"
-                  aria-hidden="true"
-                ></i>
+                <mat-icon
+                  (click)="showNewPwd = !showNewPwd"
+                  class="material-icons pwdIcon"
+                >
+                  {{showNewPwd ? 'visibility' : 'visibility_off' }}
+                </mat-icon>
+
+                @if (privacyForm.get('newPwd')?.hasError('required') &&
+                privacyForm.get('newPwd')?.touched) {
+                  hh
+
+                <span class="error-msg">Field is required.</span>
+                } @if ( privacyForm.get('newPwd')?.touched
+                &&privacyForm.get('newPwd')?.hasError('minlength')) {
+                <span class="error-msg">New Password is too short.</span>
+                } @if (privacyForm.get('newPwd')?.touched &&
+                privacyForm.get('newPwd')?.hasError('maxlength')) {
+                <span class="error-msg">New Password is too long.</span>
+                }
               </div>
             </div>
           </fieldset>
@@ -50,28 +63,27 @@
               <div class="input-with-icon icon-left icon-right">
                 <input
                   id="verifyPwd"
-                  type="password"
+                  [type]="showNewPwd ? 'text':'password'"
                   formControlName="verifyPwd"
-                  autocomplete="verifyPwd"
+                  autocomplete="off"
                 />
-                <i
-                  id="verifyPwdIcon"
-                  class="fas fa-eye-slash"
-                  onclick="showPwd(this)"
-                  aria-hidden="true"
-                ></i>
+                <mat-icon
+                  (click)="verifyNewPwd = !verifyNewPwd"
+                  class="material-icons pwdIcon"
+                >
+                  {{verifyNewPwd ? 'visibility' : 'visibility_off' }}
+                </mat-icon>
+
+                @if (privacyForm.get('verifyPwd')?.hasError('required') &&
+                privacyForm.get('verifyPwd')?.touched) {
+                <span class="error-msg">Field is required.</span>
+                } @if (privacyForm.get('verifyPwd')?.touched &&
+                privacyForm.hasError('passwordMismatch')) {
+                <span class="error-msg">Password do not match.</span>
+                }
               </div>
             </div>
           </fieldset>
-
-          @if (privacyForm.get('post')?.invalid &&
-          privacyForm.get('post')?.touched) {
-          <div class="error-msg">
-            @if (privacyForm.get('post')?.hasError('required')) { This field is
-            required. } @if (privacyForm.get('post')?.hasError('maxlength')) {
-            This field is too long. Max character length is 525 }
-          </div>
-          }
         </div>
 
         <button
