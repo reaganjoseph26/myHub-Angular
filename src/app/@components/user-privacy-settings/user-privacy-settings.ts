@@ -32,10 +32,10 @@ export class UserPrivacySettings implements OnInit {
         '',
         {
           nonNullable: true,
-          Validators: [
-            Validators.required,
+          validators: [
             Validators.minLength(10),
             Validators.maxLength(250),
+            Validators.required,
           ],
         },
       ],

@@ -43,15 +43,14 @@
 
                 @if (privacyForm.get('newPwd')?.hasError('required') &&
                 privacyForm.get('newPwd')?.touched) {
-                  hh
 
-                <span class="error-msg">Field is required.</span>
+                <div class="errors-div">Field is required.</div>
                 } @if ( privacyForm.get('newPwd')?.touched
                 &&privacyForm.get('newPwd')?.hasError('minlength')) {
-                <span class="error-msg">New Password is too short.</span>
+                <div class="errors-div">New password is too short.</div>
                 } @if (privacyForm.get('newPwd')?.touched &&
                 privacyForm.get('newPwd')?.hasError('maxlength')) {
-                <span class="error-msg">New Password is too long.</span>
+                <div class="errors-div">New password is too long.</div>
                 }
               </div>
             </div>
@@ -63,7 +62,7 @@
               <div class="input-with-icon icon-left icon-right">
                 <input
                   id="verifyPwd"
-                  [type]="showNewPwd ? 'text':'password'"
+                  [type]="verifyNewPwd ? 'text':'password'"
                   formControlName="verifyPwd"
                   autocomplete="off"
                 />
@@ -76,10 +75,10 @@
 
                 @if (privacyForm.get('verifyPwd')?.hasError('required') &&
                 privacyForm.get('verifyPwd')?.touched) {
-                <span class="error-msg">Field is required.</span>
+                <div class="errors-div">Field is required.</div>
                 } @if (privacyForm.get('verifyPwd')?.touched &&
                 privacyForm.hasError('passwordMismatch')) {
-                <span class="error-msg">Password do not match.</span>
+                <div class="errors-div">Passwords do not match.</div>
                 }
               </div>
             </div>

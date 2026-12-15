@@ -161,6 +161,7 @@ input:focus {
   position: relative;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .input-with-icon.icon-left input {
@@ -193,4 +194,9 @@ input:focus {
   top: 40%;
   transform: translateY(-50%);
   color: var(--app-activeColor);
+}
+
+.errors-div {
+  flex-basis: 100%;
+  color: red;
 }
