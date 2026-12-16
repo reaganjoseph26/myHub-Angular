@@ -200,3 +200,8 @@ input:focus {
   flex-basis: 100%;
   color: red;
 }
+
+.success-msg {
+  color: green;
+}
+

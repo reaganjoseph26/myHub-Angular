@@ -158,7 +158,7 @@ export class UserProfileSettings implements OnInit {
   submitProfileForm() {
     const changedData = this.getDirtyValues(this.profileForm);
 
-    console.log('changedData:', changedData);
+    //console.log('changedData:', changedData);
 
     this.userservice.updateUserData(changedData).subscribe({
       next: (res) => {
@@ -175,10 +175,5 @@ export class UserProfileSettings implements OnInit {
         this.errMsg = 'Error updating user profile data.';
       },
     });
-
-    // console.log(
-    //   this.profileForm.value,
-    //   'this.profileForm.value in submitProfileForm',
-    // );
   }
 }

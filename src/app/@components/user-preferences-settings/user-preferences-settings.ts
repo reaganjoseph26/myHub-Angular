@@ -68,11 +68,13 @@ export class UserPreferencesSettings implements OnInit {
     const userSettingInfo: any = {
       userSettingInfo: this.getDirtyValues(this.preferencesForm),
     };
-    console.log('Payload:', userSettingInfo);
+    //console.log('Payload:', userSettingInfo);
 
     this.userservice.updateUserData(userSettingInfo).subscribe({
       next: (res) => {
-        (console.log(res, ' res'), (this.successMsg = 'User profile updated successfully.'), (this.errMsg = ''));
+        (console.log(res, ' res'),
+          (this.successMsg = 'User profile updated successfully.'),
+          (this.errMsg = ''));
       },
       error: (err) => {
         console.log(
@@ -83,10 +85,5 @@ export class UserPreferencesSettings implements OnInit {
         this.errMsg = 'Error updating user preferences.';
       },
     });
-
-    // console.log(
-    //   this.profileForm.value,
-    //   'this.profileForm.value in submitProfileForm',
-    // );
   }
 }

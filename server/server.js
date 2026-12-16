@@ -354,6 +354,7 @@ app.post("/api/updateUserData", authenticateToken, async (req, res) => {
       // 2. Update the main User table
       await User.update(userTableData, {
         where: { id: req.user.id },
+        individualHooks: true,
         transaction: t,
       });
 
