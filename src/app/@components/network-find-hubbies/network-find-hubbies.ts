@@ -9,21 +9,32 @@ import { User } from '../../services/interfaces/user';
   styleUrl: './network-find-hubbies.css',
 })
 export class NetworkFindHubbies {
- searchVal = signal('');
- searchableUsers:User[] = [];
-  // items = signal([
-  //   { name: 'Test Jane', role: 'Angular Developer' },
-  //   { name: 'Abby Die', role: 'Angular Developer' },
-  // ]);
-  // filteredItems = computed(() => {
-  //   const query = this.searchVal().toLowerCase().trim();
+  searchVal = signal('');
+  searchableUsers: User[] = [];
 
-  //   if (!query) return this.items();
-  //   return this.items().filter((item) =>
-  //     item.name.toLowerCase().includes(query),
-  //   );
-  // });
-  
+  filteredUsers = computed(() => {
+    const query = this.searchVal().toLowerCase().trim();
+
+    if (!query) return this.searchableUsers;
+    // return this.searchableUsers.filter((item) =>
+    //   item.firstname.toLowerCase().includes(query),
+    // );
+
+    return this.searchableUsers.filter((item) => {
+      const firstName = item.firstname?.toLowerCase() ?? '';
+      const lastName = item.lastname?.toLowerCase() ?? '';
+      const role = item.role?.toLowerCase() ?? '';
+      const email = item.email?.toLowerCase() ?? '';
+
+      return (
+        firstName.includes(query) ||
+        lastName.includes(query) ||
+        role.includes(query) ||
+        email.includes(query)
+      );
+    });
+  });
+
   filters = signal([
     { value: 'topDevs', label: 'Weeks Top Developer', checked: false },
     { value: 'seniorDevs', label: 'Senior Developers', checked: false },
@@ -43,6 +54,7 @@ export class NetworkFindHubbies {
   }
 
   sendNetworkRequest(user: any) {
+    //TODO: Implement the logic to send a MESSAGE for the selected user and if they have notifications turned on and email address valid, send them an email as well.
     console.log('sending a request for: ', user);
   }
 }

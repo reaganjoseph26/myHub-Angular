@@ -19,7 +19,7 @@ export interface User {
   zip?: string;
   projects?: Project[];
   password?: string;
-  role?: Role;
+  role?: string; // different from Role interface, this is a string representing the role title
 }
 
 export interface LoggedInUser {

@@ -1,1 +1,65 @@
-<p>network-messages works!</p>
+<div class="container">
+  <div class="search-container">
+    <input
+      type="text"
+      [value]="searchVal()"
+      (input)="searchVal.set($event.target.value)"
+      placeholder="Search..."
+    />
+  </div>
+  <div class="messages-wrapper">
+    <ul class="messages-list" (click)="openChat()">
+      <li class="message-item">
+        <div class="user-img">
+          <img
+            src="/images/placeholder-user-img.png"
+            alt="User Avatar"
+            class="user-avatar"
+          />
+        </div>
+        <div class="message-header-info">
+          <p class="message-user">Test user</p>
+          <p class="message-time">10:01PM</p>
+        </div>
+        <div class="message-details-info">
+          <span class="message-text-preview">Hey how have you been..</span>
+          <span class="icon-badge">1</span>
+        </div>
+      </li>
+      <li class="message-item">
+        <div class="user-img">
+          <img
+            src="/images/placeholder-user-img.png"
+            alt="User Avatar"
+            class="user-avatar"
+          />
+        </div>
+        <div class="message-header-info">
+          <p class="message-user">Test user</p>
+          <p class="message-time">10:01PM</p>
+        </div>
+        <div class="message-details-info">
+          <p class="message-text-preview">Hey how have you been</p>
+          <p class="icon-badge">5</p>
+        </div>
+      </li>
+      <li class="message-item">
+        <div class="user-img">
+          <img
+            src="/images/placeholder-user-img.png"
+            alt="User Avatar"
+            class="user-avatar"
+          />
+        </div>
+        <div class="message-header-info">
+          <p class="message-user">Test user</p>
+          <p class="message-time">10:01PM</p>
+        </div>
+        <div class="message-details-info">
+          <p class="message-text-preview">Hey how have you been</p>
+          <p class="icon-badge">6</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

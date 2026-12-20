@@ -38,8 +38,9 @@
       />
     </div>
     <div class="users-container">
-      {{searchableUsers.length}} users found @for (user of searchableUsers;
+      {{filteredUsers().length}} users found @for (user of filteredUsers();
       track user.id) {
+
       <div class="user-wrapper">
         <div class="user-content">
           <div class="user-info">
@@ -53,7 +54,7 @@
             ></i>
             }
           </div>
-      
+
           <p class="user-role">{{ user.role ?? 'No role assigned' }}</p>
           <a href="">View Profile</a>
         </div>
