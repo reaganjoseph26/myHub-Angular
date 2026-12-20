@@ -1,45 +1,45 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import {
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+  ActivatedRoute,
+} from '@angular/router';
+import { NetworkHubbies } from '../network-hubbies/network-hubbies';
+import { NetworkMessages } from '../network-messages/network-messages';
+import { NetworkNews } from '../network-news/network-news';
 
 @Component({
   selector: 'app-network',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink, RouterOutlet, RouterLinkActive],
   templateUrl: './network.html',
   styleUrl: './network.css',
 })
 export class Network {
-  searchVal = signal('');
-  items = signal([
-    { name: 'Test Jane', role: 'Angular Developer' },
-    { name: 'Abby Die', role: 'Angular Developer' },
-  ]);
-  filteredItems = computed(() => {
-    const query = this.searchVal().toLowerCase().trim();
+  //data = inject(ActivatedRoute).snapshot.data;
+ 
 
-    if (!query) return this.items();
-    return this.items().filter((item) =>
-      item.name.toLowerCase().includes(query),
-    );
-  });
-  filters = signal([
-    { value: 'topDevs', label: 'Weeks Top Developer', checked: false },
-    { value: 'seniorDevs', label: 'Senior Developers', checked: false },
-    { value: 'angDevs', label: 'Angular Developers', checked: false },
-  ]);
-  showFilters = signal(false);
-  toggleFilters() {
-    this.showFilters.update((open) => !open);
-  }
+  onRouteActivated(componentRef: any) {
+    if (componentRef instanceof NetworkMessages) {
+      console.log('NetworkMessages component activated');
+      // Direct assignment or passing a signal reference
+      // componentRef.profileData = this.profileForm();
+      // componentRef.roles = this.data['roles'][0] || [];
+    }
 
-  applyFilters() {
-    const activeFilters = this.filters()
-      .filter((f) => f.checked)
-      .map((f) => f.value);
-    console.log('Selected filters:', activeFilters);
-    // Add your filtering logic for your data array here
-  }
+    if (componentRef instanceof NetworkHubbies) {
+      console.log('NetworkMessages component activated');
+      //componentRef.preferencesData = this.preferencesForm();
+    }
 
-  sendNetworkRequest(user: any) {
-    console.log('sending a request for: ', user);
+    if (componentRef instanceof NetworkHubbies) {
+      console.log('NetworkMessages component activated');
+      //componentRef.privacyData = this.privacyForm();
+    }
+    if (componentRef instanceof NetworkNews) {
+      console.log('NetworkMessages component activated');
+      //componentRef.privacyData = this.privacyForm();
+    }
   }
 }

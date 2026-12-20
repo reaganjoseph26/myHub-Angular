@@ -43,12 +43,7 @@ export const routes: Routes = [
     component: Home,
     resolve: { userData: homeDataResolver },
     canActivate: [authGuard],
-    // children: [
-    //   {
-    //     path: 'profile/:username',
-    //     component: Profile,
-    //   },
-    // ],
+    
   },
   {
     path: 'hub/:username',
@@ -56,7 +51,47 @@ export const routes: Routes = [
     canActivate: [authGuard],
     resolve: { userData: homeDataResolver },
   },
-  { path: 'network', component: Network, canActivate: [authGuard] },
+  {
+    path: 'network',
+    component: Network,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+    children: [
+      {
+        path: '',
+        redirectTo: 'messages',
+        pathMatch: 'full',
+      },
+      {
+        path: 'messages',
+        loadComponent: () =>
+          import('./@components/network-messages/network-messages').then(
+            (m) => m.NetworkMessages,
+          ),
+      },
+      {
+        path: 'hubbies',
+        loadComponent: () =>
+          import('./@components/network-hubbies/network-hubbies').then(
+            (m) => m.NetworkHubbies,
+          ),
+      },
+      {
+        path: 'findHubbies',
+        loadComponent: () =>
+          import('./@components/network-find-hubbies/network-find-hubbies').then(
+            (m) => m.NetworkFindHubbies,
+          ),
+      },
+      {
+        path: 'news',
+        loadComponent: () =>
+          import('./@components/network-news/network-news').then(
+            (m) => m.NetworkNews,
+          ),
+      },
+    ],
+  },
   {
     path: 'projects',
     component: Projects,
