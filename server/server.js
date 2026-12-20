@@ -108,6 +108,63 @@ function authenticateToken(req, res, next) {
   }
 }
 
+async function getSearchableUsers() {
+  try {
+    // const trimmedAttributes = Object.keys(User.rawAttributes).map((col) => [
+    //   sequelize.fn("TRIM", sequelize.col(col)),
+    //   col,
+    // ]);
+    const users = await User.findAll({
+      attributes: { exclude: ["password", "race_ethnicity"] },
+      include: [
+        {
+          model: userSettings,
+
+          where: {
+            allow_search: true,
+          },
+          attributes: {
+            exclude: [
+              "sys_id",
+              "allow_nominations",
+              "allow_like_followers_alerts",
+              "allow_post_replies_alerts",
+              "allow_weekly_changes_alerts",
+              "show_location",
+              "show_likes",
+            ],
+          },
+        },
+        {
+          model: userProfile,
+          attributes: { exclude: ["sys_id", "createdAt", "updatedAt"] },
+        },
+      ],
+      raw: true,
+    });
+
+    const updatedUsers = Promise.all(
+      users.map(async (user) => {
+        const roleId = user["user_profile.role"];
+        const role = await Roles.findOne({
+          where: { sys_id: roleId },
+          raw: true,
+        });
+
+        return {
+          ...user,
+          role: role?.title || null,
+        };
+      }),
+    );
+
+    return updatedUsers;
+  } catch (error) {
+    console.log("Error fetching searchable users. Error: ", error);
+    throw new Error("Failed to fetch searchable users.");
+  }
+}
+
 app.get("/api/validateToken", authenticateToken, async (req, res) => {
   try {
     res.status(200).json(true);
@@ -444,12 +501,17 @@ app.get("/api/getDefaultTheme", async (req, res) => {
   }
 });
 
-app.get("/api/getActiveUsers", (req, res) => {
-  User.findAll({ attributes: { exclude: ["password"] }, raw: true })
-    .then((users) => res.json(users))
-    .catch((err) => {
-      console.log("Error fetching all users. Error: ", error);
-    });
+app.get("/api/getNetWorkData", authenticateToken, async (req, res) => {
+  try {
+    const searchableUsers = await getSearchableUsers();
+
+    var data = {};
+    data.searchableUsers = searchableUsers;
+    res.json(data);
+  } catch (error) {
+    console.log("Error fetching all users. Error: ", error);
+    res.status(500).json({ error: "Failed to fetch searchable users." });
+  }
 });
 
 app.get("/api/getUserPosts", authenticateToken, async (req, res) => {

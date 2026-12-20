@@ -34,6 +34,11 @@ export const settingsDataResolver: ResolveFn<Observable<any>> = (route) => {
   return dataService.getRoles();
 };
 
+export const getNetworkData: ResolveFn<Observable<any>> = (route) => {
+  const userService = inject(UserService);
+  return userService.getNetWorkData();
+};
+
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login, canActivate: [isLoggedInGuard] },
@@ -43,7 +48,6 @@ export const routes: Routes = [
     component: Home,
     resolve: { userData: homeDataResolver },
     canActivate: [authGuard],
-    
   },
   {
     path: 'hub/:username',
@@ -56,6 +60,7 @@ export const routes: Routes = [
     component: Network,
     canActivate: [authGuard],
     canActivateChild: [authGuard],
+    resolve: { getNetworkData },
     children: [
       {
         path: '',

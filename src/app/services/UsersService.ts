@@ -132,6 +132,12 @@ export class UserService {
       );
   }
 
+  getNetWorkData(): Observable<User[]> {
+    return this.http.get<User[]>(this.apiUrl + `getNetWorkData`, {
+      withCredentials: true,
+    });
+  }
+
   // updateUserData(body: User): Observable<User> {
   //   return this.http
   //     .post<User>(this.apiUrl + `post`, body, {

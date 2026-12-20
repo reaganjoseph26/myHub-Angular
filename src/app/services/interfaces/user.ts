@@ -19,6 +19,7 @@ export interface User {
   zip?: string;
   projects?: Project[];
   password?: string;
+  role?: Role;
 }
 
 export interface LoggedInUser {

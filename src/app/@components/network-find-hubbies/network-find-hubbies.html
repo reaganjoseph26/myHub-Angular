@@ -1,5 +1,5 @@
-<div class="cotainer">
-  <header class="test">
+<div class="container">
+  <!-- <header class="test">
     <i
       id="filterIcon"
       class="fas fa-filter"
@@ -7,7 +7,7 @@
       title="filter"
       (click)="toggleFilters()"
     ></i>
-  </header>
+  </header> -->
 
   <section class="network-container">
     @if (showFilters()) {
@@ -38,12 +38,13 @@
       />
     </div>
     <div class="users-container">
-      @for (item of filteredItems(); track item) {
+      {{searchableUsers.length}} users found @for (user of searchableUsers;
+      track user.id) {
       <div class="user-wrapper">
         <div class="user-content">
           <div class="user-info">
-            <p class="user-name">{{item.name}}</p>
-            @if(1===1) {
+            <p class="user-name">{{user.firstname}} {{user.lastname}}</p>
+            @if(user.top_developer ) {
             <i
               id="trophyIcon"
               class="fas fa-trophy"
@@ -52,10 +53,11 @@
             ></i>
             }
           </div>
-          <p class="user-role">{{item.role}}</p>
+      
+          <p class="user-role">{{ user.role ?? 'No role assigned' }}</p>
           <a href="">View Profile</a>
         </div>
-        <button class="btn-secondary" (click)="sendNetworkRequest(item)">
+        <button class="btn-secondary" (click)="sendNetworkRequest(user.id)">
           Send Request
         </button>
       </div>

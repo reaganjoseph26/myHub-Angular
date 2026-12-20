@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { User } from '../../services/interfaces/user';
 
 @Component({
   selector: 'app-network-find-hubbies',
@@ -9,18 +10,20 @@ import { FormsModule } from '@angular/forms';
 })
 export class NetworkFindHubbies {
  searchVal = signal('');
-  items = signal([
-    { name: 'Test Jane', role: 'Angular Developer' },
-    { name: 'Abby Die', role: 'Angular Developer' },
-  ]);
-  filteredItems = computed(() => {
-    const query = this.searchVal().toLowerCase().trim();
+ searchableUsers:User[] = [];
+  // items = signal([
+  //   { name: 'Test Jane', role: 'Angular Developer' },
+  //   { name: 'Abby Die', role: 'Angular Developer' },
+  // ]);
+  // filteredItems = computed(() => {
+  //   const query = this.searchVal().toLowerCase().trim();
 
-    if (!query) return this.items();
-    return this.items().filter((item) =>
-      item.name.toLowerCase().includes(query),
-    );
-  });
+  //   if (!query) return this.items();
+  //   return this.items().filter((item) =>
+  //     item.name.toLowerCase().includes(query),
+  //   );
+  // });
+  
   filters = signal([
     { value: 'topDevs', label: 'Weeks Top Developer', checked: false },
     { value: 'seniorDevs', label: 'Senior Developers', checked: false },
