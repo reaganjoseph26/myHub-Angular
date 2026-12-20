@@ -17,12 +17,12 @@ const Roles = require("./models/roles.js");
 const cookieParser = require("cookie-parser");
 const app = express();
 const PORT = process.env.PORT; // Define a port number
-const menuItems = require("./models/menuItem.js");
+//const menuItems = require("./models/menuItem.js");
 const Posts = require("./models/posts.js");
 // var refreshTokensArr = getRefreshTokens();
-const userRoutes = require("./routes/userRoutes.js");
+//const userRoutes = require("./routes/userRoutes.js");
 const cors = require("cors");
-const follows = require("./models/follows.js");
+
 const Projects = require("./models/projects.js");
 // const menuItems = require("./public/models/menuItems.js");
 // const {
@@ -504,13 +504,31 @@ app.get("/api/getDefaultTheme", async (req, res) => {
 app.get("/api/getNetWorkData", authenticateToken, async (req, res) => {
   try {
     const searchableUsers = await getSearchableUsers();
+    // const hubbies = await Follows.findAll({
+    //   attributes: ["follower_id", "firstname", "lastname", "username"],
+    //   where: {
+    //     following_id: req.user.id,
+    //   },
+    //   raw: true,
+    // });
+
+    const hubbies = await sequelize.query(
+      `SELECT u.firstname, u.lastname, u.username,  u.id AS following_id 
+         FROM follows f
+         JOIN users u ON f.following_id = u.id 
+         WHERE f.follower_id = ${req.user.id}`,
+      {
+        type: QueryTypes.SELECT,
+      },
+    );
 
     var data = {};
     data.searchableUsers = searchableUsers;
+    data.hubbies = hubbies;
     res.json(data);
   } catch (error) {
-    console.log("Error fetching all users. Error: ", error);
-    res.status(500).json({ error: "Failed to fetch searchable users." });
+    console.log("Error fetching all network data. Error: ", error);
+    res.status(500).json({ error: "Failed to fetch network data." });
   }
 });
 

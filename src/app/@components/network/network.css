@@ -101,7 +101,6 @@ ul {
   border-radius: 6px;
 }
 
-
 header {
   display: flex;
   justify-content: space-between;
@@ -116,4 +115,7 @@ header {
   color: var(--app-activeColor);
 }
 
-
+li a.active-tab,
+li a.active-tab i {
+  color: var(--app-activeColor) !important;
+}

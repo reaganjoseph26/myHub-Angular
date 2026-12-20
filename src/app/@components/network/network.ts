@@ -30,7 +30,7 @@ export class Network {
 
     if (componentRef instanceof NetworkHubbies) {
       console.log('NetworkMessages component activated');
-      //componentRef.preferencesData = this.preferencesForm();
+       componentRef.hubbies = this.data['getNetworkData']['hubbies'] || [];
     }
 
     if (componentRef instanceof NetworkFindHubbies) {
