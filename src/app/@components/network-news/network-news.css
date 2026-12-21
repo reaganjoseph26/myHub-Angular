@@ -1,0 +1,91 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Indie Flower", cursive;
+}
+
+.fas,
+.fab,
+.far {
+  font-family: "Font Awesome 5 Free" !important; /* Use 5 if you installed v5 */
+}
+
+section {
+  padding: 1rem 3rem 2.5rem;
+  flex: 1;
+}
+
+.news-content {
+  grid-template-columns: 1fr;
+}
+
+.news-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.hero-card {
+  height: 260px;
+  background-image:
+    linear-gradient(to top, rgba(20, 30, 50, 0.75), rgba(20, 30, 50, 0.1)),
+    url(https://unsplash.com);
+}
+
+.card {
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+.card-inner-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.inner-card {
+  height: 170px;
+}
+
+.card-overlay {
+  padding: 1.75rem;
+}
+
+.article-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  max-width: 80%;
+}
+
+.article-author {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  max-width: 80%;
+}
+
+.article-timestamp {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.75;
+  margin-top: 0.5rem;
+}
+
+.card-diver {
+  background-image:
+    linear-gradient(to top, rgba(4, 48, 105, 0.85), rgba(10, 88, 168, 0.35)),
+    url(https://unsplash.com);
+}
+.card-green {
+  background-image:
+    linear-gradient(to top, rgba(12, 46, 38, 0.88), rgba(26, 77, 65, 0.45)),
+    url(https://unsplash.com);
+}
