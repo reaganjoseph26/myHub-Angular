@@ -79,7 +79,7 @@ ul {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  height: inherit;
+  /* height: inherit; */
 }
 
 .menu-wrapper > ul > li {

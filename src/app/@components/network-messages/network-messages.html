@@ -22,8 +22,51 @@
           <p class="message-time">10:01PM</p>
         </div>
         <div class="message-details-info">
-          <span class="message-text-preview">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quis voluptas officia ipsam blanditiis esse accusamus qui perferendis, sit eligendi perspiciatis autem natus illum tempore deleniti dolorum minus rerum nihil asperiores!</span>
+          <span class="message-text-preview"
+            >Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quis
+            voluptas officia ipsam blanditiis esse accusamus qui perferendis,
+            sit eligendi perspiciatis autem natus illum tempore deleniti dolorum
+            minus rerum nihil asperiores!</span
+          >
           <span class="icon-badge">1</span>
+        </div>
+
+        <!-- @if (openHistory()[post.id]) {
+        <div class="reply-box">
+          <textarea
+            [ngModel]="replyTexts()[post.id] || ''"
+            (ngModelChange)="onTextChange(post.id, $event)"
+            placeholder="Write a unique reply..."
+            rows="3"
+            style="width: 100%; display: block; margin-bottom: 5px"
+          >
+          </textarea>
+          <div class="footer-actions">
+            <button
+              class="icon-btn"
+              (click)="submitReply(post.id)"
+              [disabled]="!(replyTexts()[post.id]?.trim())"
+            >
+              Submit Reply
+            </button>
+          </div>
+        </div>
+        } -->
+        <div class="history-wrapper">
+
+          @if (openHistory()) { @for (msg of dummyMgs; track msg.msgId;) {
+             @if (openHistory()) { @for (h of msg.history; track h.created;){
+               <div class="history-msg-wrapper">
+                 <div class="msg-content">
+                   <div></div>
+                   <div class="msg-title">{{ h.created }}</div>
+                   <div class="msg-info">{{h.text}}</div>
+                 </div>
+               </div>
+              }
+  
+             }
+          } }
         </div>
       </li>
       <li class="message-item">

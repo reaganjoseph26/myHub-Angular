@@ -66,16 +66,20 @@ input:focus {
 
 .message-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   flex-direction: row;
   justify-content: space-between;
   gap: 12px;
   padding: 10px;
   border-radius: 12px;
-  cursor: pointer;
   transition: background-color 0.15s ease;
   border: 1px solid var(--app-activeColor);
   border-radius: 10px;
+}
+
+.add-cursor {
+  cursor: pointer;
 }
 
 .user-img {
@@ -138,4 +142,50 @@ input:focus {
   justify-content: center;
   padding: 0 5px;
   flex-shrink: 0;
+}
+
+.history-wrapper {
+  flex: 0 0 100%;
+  margin-top: 10px;
+  padding-left: 20px;
+  min-height: 90px;
+  /* overflow-y: auto; */
+  overflow-y: scroll;
+  overflow-x: hidden;
+  max-height: 190px;
+  flex-grow: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-activeColor) var(--app-background-color);
+}
+
+.history-msg-wrapper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #21262d;
+  padding: 14px 8px;
+  position: relative;
+  background-color: rgba(22, 27, 34, 0.5);
+  border-radius: 6px;
+}
+
+.history-msg-wrapper:nth-child(even) {
+  background-color: rgba(9, 61, 133, 0.5);
+  color: var(--app-color);
+}
+
+.msg-content {
+  flex-grow: 1;
+}
+
+.msg-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--app-color);
+  margin-bottom: 4px;
+}
+
+.msg-info {
+  font-size: 12px;
+  color: #848d97;
 }
