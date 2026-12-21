@@ -123,6 +123,7 @@ input:focus {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 480px;
 }
 .icon-badge {
   background-color: var(--app-activeColor);

@@ -1,8 +1,9 @@
 import { Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-network-hubbies',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './network-hubbies.html',
   styleUrl: './network-hubbies.css',
 })

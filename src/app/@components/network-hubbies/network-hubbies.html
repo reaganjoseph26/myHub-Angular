@@ -7,56 +7,41 @@
       placeholder="Search Hubbies..."
     />
   </div>
-  <div class="hubbies-wrapper">
-    <div class="users-container">
-      @for (user of filteredHubbies(); track $index) {
 
-      <div class="user-wrapper">
-        <div class="user-content">
-          <div class="user-info">
-            <div class="user-img">
-              <img
-                src="/images/placeholder-user-img.png"
-                alt="User Avatar"
-                class="user-avatar"
-              />
-            </div>
-            <p class="user-name">{{user.username}}</p>
-            <p class="user-name">{{user.firstname}}{{user.lastname}}</p>
-            @if(1 ===1 ) {
-            <i
-              id="trophyIcon"
-              class="fas fa-trophy"
-              aria-hidden="true"
-              title="This weeks top developer"
-            ></i>
-            }
+  <div class="users-container">
+    @for (user of filteredHubbies(); track $index) {
+
+    <div class="user-wrapper">
+      <div class="user-content">
+        <div class="user-info">
+          <div class="user-img">
+            <img
+              src="/images/placeholder-user-img.png"
+              alt="User Avatar"
+              class="user-avatar"
+            />
           </div>
-        </div>
-        <div class="buttons">
-          <button
-            class="btn-secondary"
-            (click)="hubbiesAction(user.id, 'unfollow')"
-          >
-            Unfollow
-          </button>
 
-          <button
-            class="btn-secondary"
-            (click)="hubbiesAction(user.id, 'block')"
-          >
-            Block
-          </button>
-          <button
-            class="btn-secondary"
-            (click)="hubbiesAction(user.id, 'mute')"
-          >
-            Mute
-          </button>
+          <p class="user-name">{{user.firstname}}{{user.lastname}}</p>
         </div>
       </div>
+      <div class="buttons">
+        <button
+          class="btn-secondary"
+          (click)="hubbiesAction(user.following_id, 'unfollow')"
+        >
+          Unfollow
+        </button>
 
-      }
+        <button class="btn-secondary" (click)="hubbiesAction(user.following_id, 'block')">
+          Block
+        </button>
+        <button class="btn-secondary" (click)="hubbiesAction(user.following_id, 'mute')">
+          Mute
+        </button>
+      </div>
     </div>
+
+    }
   </div>
 </div>
